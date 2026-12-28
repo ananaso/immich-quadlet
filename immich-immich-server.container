@@ -1,0 +1,18 @@
+[Unit]
+Requires=immich-redis.service immich-database.service
+After=immich-redis.service immich-database.service
+RequiresMountsFor=/media
+
+[Container]
+ContainerName=immich_server
+EnvironmentFile=/opt/immich/.env
+Image=ghcr.io/immich-app/immich-server:v3
+Pod=immich.pod
+Volume=/media/immich-library:/data:Z
+Volume=/etc/localtime:/etc/localtime:ro
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

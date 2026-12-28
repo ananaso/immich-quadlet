@@ -1,0 +1,12 @@
+[Container]
+ContainerName=immich_machine_learning
+EnvironmentFile=/opt/immich/.env
+Image=ghcr.io/immich-app/immich-machine-learning:v3
+Pod=immich.pod
+Volume=model-cache:/cache
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
