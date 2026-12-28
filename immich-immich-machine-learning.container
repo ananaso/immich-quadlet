@@ -1,7 +1,7 @@
 [Container]
 ContainerName=immich_machine_learning
 EnvironmentFile=/opt/immich/.env
-Image=ghcr.io/immich-app/immich-machine-learning:v3
+Image=ghcr.io/immich-app/immich-machine-learning:v4
 Pod=immich.pod
 Volume=model-cache:/cache
 

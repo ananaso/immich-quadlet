@@ -6,9 +6,10 @@ RequiresMountsFor=/media
 [Container]
 ContainerName=immich_server
 EnvironmentFile=/opt/immich/.env
-Image=ghcr.io/immich-app/immich-server:v3
+Image=ghcr.io/immich-app/immich-server:v4
 Pod=immich.pod
 Volume=/media/immich-library:/data:Z
+Volume=server-cache:/cache
 Volume=/etc/localtime:/etc/localtime:ro
 
 [Service]
